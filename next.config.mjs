@@ -4,6 +4,9 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
+    // Cloudflare Workers doesn't run Next's built-in image optimizer; serve the
+    // (already small, pre-optimized) assets directly.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
