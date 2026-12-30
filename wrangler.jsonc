@@ -8,6 +8,16 @@
     "binding": "ASSETS",
     "directory": ".open-next/assets"
   },
+  "services": [
+    {
+      // Self-reference service binding (name must match the worker name above).
+      // OpenNext routes internal subrequests (ISR revalidation) through this
+      // instead of a public loopback fetch, which global_fetch_strictly_public forbids.
+      // See https://opennext.js.org/cloudflare/caching
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ifalconsult"
+    }
+  ],
   "observability": {
     "enabled": true
   }
